@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研修スケジュール 2026年4〜5月</title>
+<style>
+/* ─── リセット ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', sans-serif;
+  background: #eef2f7;
+  color: #1e293b;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ─── ページ全体 ────────────────────────────── */
+.page-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 16px 80px;
+}
+
+/* ─── ヘッダー ──────────────────────────────── */
+.page-header {
+  background: linear-gradient(135deg, #0f2d52 0%, #1e5799 55%, #3a8fd1 100%);
+  border-radius: 20px;
+  padding: 26px 32px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 10px 40px rgba(15,45,82,0.22);
+}
+.header-text h1 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+.header-text .sub {
+  font-size: 0.85rem;
+  color: #a8d4f5;
+  margin-top: 5px;
+}
+.header-stats {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.stat-pill {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  padding: 8px 16px;
+  text-align: center;
+  color: #fff;
+  min-width: 72px;
+}
+.stat-pill .num { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+.stat-pill .lbl { font-size: 0.65rem; opacity: 0.8; margin-top: 2px; white-space: nowrap; }
+
+/* ─── サマリーカード ────────────────────────── */
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.s-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transition: transform 0.15s;
+}
+.s-card:hover { transform: translateY(-2px); }
+.s-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.s-num  { font-size: 1.45rem; font-weight: 800; color: #1e293b; line-height: 1; }
+.s-lbl  { font-size: 0.7rem; color: #94a3b8; font-weight: 500; margin-top: 2px; }
+
+/* ─── 凡例 ──────────────────────────────────── */
+.legend {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  align-items: center;
+}
+.legend-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 500;
+}
+.leg-box {
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ─── フィルター ────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.filter-lbl {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 700;
+  margin-right: 2px;
+}
+.fbtn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fbtn:hover { border-color: #3a8fd1; color: #0f2d52; }
+.fbtn.active { background: #0f2d52; border-color: #0f2d52; color: #fff; }
+
+/* ─── タイムライン本体 ──────────────────────── */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+
+/* 月セクション */
+.month-section { margin-bottom: 24px; }
+.month-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #eef2f7;
+  padding: 6px 0 4px;
+}
+.month-badge {
+  background: linear-gradient(135deg, #1e5799, #3a8fd1);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 6px 20px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 3px 10px rgba(30,87,153,0.3);
+  white-space: nowrap;
+}
+.month-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #3a8fd1 0%, transparent 100%);
+  border-radius: 2px;
+}
+
+/* 週グループ */
+.week-section { margin-bottom: 8px; }
+.week-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 5px 2px;
+}
+.week-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  min-width: 40px;
+}
+.week-hr {
+  flex: 1;
+  height: 1px;
+  background: #dde3ec;
+}
+
+/* 日付行 */
+.day-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 50px;
+  border-radius: 12px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.15s, transform 0.12s;
+  position: relative;
+}
+.day-row:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.1); transform: translateX(2px); }
+.day-row.sat { background: #f0f7ff; }
+.day-row.sun { background: #fff5f5; }
+.day-row.today {
+  background: #fffbeb;
+  box-shadow: 0 0 0 2px #f59e0b, 0 3px 12px rgba(245,158,11,0.2);
+}
+.day-row.empty { background: #f8fafc; box-shadow: none; min-height: 36px; }
+.day-row.empty:hover { transform: none; box-shadow: none; }
+
+/* 左：日付セル */
+.day-cell {
+  width: 62px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-right: 1px solid #e8edf3;
+  user-select: none;
+  gap: 3px;
+}
+.d-num {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #1e293b;
+}
+.day-row.sat .d-num { color: #1d4ed8; }
+.day-row.sun .d-num { color: #dc2626; }
+.day-row.today .d-num { color: #d97706; }
+.d-week {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+  background: #94a3b8;
+  letter-spacing: 0.04em;
+}
+.day-row.sat .d-week { background: #3b82f6; }
+.day-row.sun .d-week { background: #ef4444; }
+.day-row.today .d-week { background: #f59e0b; }
+
+/* 右：タスクエリア */
+.tasks-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px 7px 14px;
+}
+.empty-day-label {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-style: italic;
+}
+
+/* タスクチップ */
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.3;
+  width: 100%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  position: relative;
+  overflow: hidden;
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.chip:hover { transform: translateX(3px); box-shadow: 0 3px 10px rgba(0,0,0,0.13); }
+
+/* タスク種別 */
+.chip-task    { background: #eff6ff; color: #1e40af; }
+.chip-task::before { background: #3b82f6; }
+.chip-task:hover { background: #dbeafe; }
+
+.chip-milestone { background: #fffbeb; color: #78350f; }
+.chip-milestone::before { background: #f59e0b; }
+.chip-milestone:hover { background: #fef3c7; }
+
+.chip-end { background: #fff1f2; color: #881337; }
+.chip-end::before { background: #f43f5e; }
+.chip-end:hover { background: #ffe4e6; }
+
+.chip-icon { font-size: 0.9rem; flex-shrink: 0; }
+.chip-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* マーカー（開始/終了/単日） */
+.marker {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+.m-start  { background: #2563eb; color: #fff; }
+.m-end    { background: #7c3aed; color: #fff; }
+.m-single { background: #0d9488; color: #fff; }
+
+/* フェーズタグ */
+.phase-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+/* ─── フェーズ区切りバナー ──────────────────── */
+.phase-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  margin: 10px 0 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.phase-banner .p-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── ポップアップ ──────────────────────────── */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.overlay.show { display: flex; }
+.popup {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 30px 24px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+  position: relative;
+  animation: popIn 0.18s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(0.88) translateY(16px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);        opacity: 1; }
+}
+.popup-x {
+  position: absolute; top: 14px; right: 16px;
+  background: #f1f5f9; border: none; border-radius: 50%;
+  width: 30px; height: 30px; font-size: 1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: #64748b; transition: background 0.14s;
+}
+.popup-x:hover { background: #e2e8f0; }
+.popup-type {
+  display: inline-block;
+  font-size: 0.7rem; font-weight: 800;
+  padding: 3px 12px; border-radius: 20px;
+  margin-bottom: 10px; letter-spacing: 0.05em;
+}
+.popup-name {
+  font-size: 1.15rem; font-weight: 800;
+  color: #0f172a; margin-bottom: 18px; line-height: 1.4;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px 14px;
+  font-size: 0.86rem;
+}
+.ig-lbl { color: #94a3b8; font-weight: 700; white-space: nowrap; }
+.ig-val { color: #334155; font-weight: 500; }
+.popup-phase {
+  margin-top: 16px;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #f8fafc; border-radius: 9px;
+  padding: 7px 14px;
+  font-size: 0.8rem; color: #1e5799; font-weight: 700;
+}
+
+/* ─── スクロールトップ ──────────────────────── */
+#scrollTop {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 42px; height: 42px;
+  background: #0f2d52; color: #fff;
+  border: none; border-radius: 50%;
+  font-size: 1.1rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(15,45,82,0.35);
+  display: none; align-items: center; justify-content: center;
+  transition: background 0.14s; z-index: 100;
+}
+#scrollTop.show { display: flex; }
+#scrollTop:hover { background: #1e5799; }
+
+/* ─── レスポンシブ ──────────────────────────── */
+@media (max-width: 600px) {
+  .page-header { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .header-stats { align-self: flex-end; }
+  .summary-row { grid-template-columns: repeat(2, 1fr); }
+  .day-cell { width: 52px; }
+  .d-num { font-size: 1.05rem; }
+  .chip { font-size: 0.76rem; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ヘッダー -->
+  <header class="page-header">
+    <div class="header-text">
+      <h1>研修プログラム スケジュール</h1>
+      <div class="sub">2026年 4月 1日（水）〜 5月 31日（日）　全 61日間</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill"><div class="num">14</div><div class="lbl">タスク</div></div>
+      <div class="stat-pill"><div class="num">5</div><div class="lbl">フェーズ</div></div>
+    </div>
+  </header>
+
+  <!-- サマリー -->
+  <div class="summary-row">
+    <div class="s-card">
+      <div class="s-icon" style="background:#eff6ff;">📋</div>
+      <div><div class="s-num">14</div><div class="s-lbl">総タスク数</div></div>
+    </div>
+    <div class="s-card">
+      <div class="s-icon" style="background:#fffbeb;">⭐</div>
+      <div><div class="s-num">4</div><div class="s-lbl">研修日</div></div>
+    </div>
+    <div class="s-card">
+      <div class="s-icon" style="background:#fff1f2;">🏁</div>
+      <div><div class="s-num">3</div><div class="s-lbl">終了・締切日</div></div>
+    </div>
+    <div class="s-card">
+      <div class="s-icon" style="background:#f0fdf4;">📁</div>
+      <div><div class="s-num">5</div><div class="s-lbl">フェーズ</div></div>
+    </div>
+  </div>
+
+  <!-- 凡例 -->
+  <div class="legend">
+    <span class="legend-title">凡例</span>
+    <div class="leg"><div class="leg-box" style="background:#bfdbfe;border-left:3px solid #3b82f6;"></div>通常タスク</div>
+    <div class="leg"><div class="leg-box" style="background:#fde68a;border-left:3px solid #f59e0b;"></div>研修日（マイルストーン）</div>
+    <div class="leg"><div class="leg-box" style="background:#fecdd3;border-left:3px solid #f43f5e;"></div>終了日・締切</div>
+    <div class="leg"><span style="background:#2563eb;color:#fff;font-size:0.65rem;font-weight:800;padding:2px 6px;border-radius:5px;">開始</span>開始日</div>
+    <div class="leg"><span style="background:#7c3aed;color:#fff;font-size:0.65rem;font-weight:800;padding:2px 6px;border-radius:5px;">終了</span>終了日</div>
+    <div class="leg"><div class="leg-box" style="background:#dbeafe;"></div>土曜</div>
+    <div class="leg"><div class="leg-box" style="background:#ffe4e6;"></div>日曜</div>
+  </div>
+
+  <!-- フィルター -->
+  <div class="filter-bar">
+    <span class="filter-lbl">フェーズ：</span>
+    <button class="fbtn active" onclick="setFilter('all',this)">すべて</button>
+    <button class="fbtn" onclick="setFilter('準備期間',this)">準備期間</button>
+    <button class="fbtn" onclick="setFilter('研修 第1部',this)">研修 第1部</button>
+    <button class="fbtn" onclick="setFilter('実践期間',this)">実践期間</button>
+    <button class="fbtn" onclick="setFilter('研修 第2部',this)">研修 第2部</button>
+    <button class="fbtn" onclick="setFilter('修了',this)">修了</button>
+  </div>
+
+  <!-- タイムライン -->
+  <div class="timeline" id="timeline"></div>
+
+</div>
+
+<!-- ポップアップ -->
+<div class="overlay" id="overlay" onclick="closePopup(event)">
+  <div class="popup">
+    <button class="popup-x" onclick="closePopup()">✕</button>
+    <div class="popup-type" id="p-type"></div>
+    <div class="popup-name" id="p-name"></div>
+    <div class="info-grid" id="p-info"></div>
+    <div class="popup-phase" id="p-phase"></div>
+  </div>
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ─── データ ────────────────────────────────────
+const TASKS = [
+  {phase:"準備期間",   name:"事前資料配布・環境準備",      start:"2026-04-01",end:"2026-04-07",type:"task"},
+  {phase:"準備期間",   name:"受講者オリエンテーション",     start:"2026-04-08",end:"2026-04-09",type:"task"},
+  {phase:"研修 第1部", name:"研修 1日目",                   start:"2026-04-10",end:"2026-04-10",type:"milestone"},
+  {phase:"研修 第1部", name:"研修 2日目",                   start:"2026-04-11",end:"2026-04-11",type:"milestone"},
+  {phase:"研修 第1部", name:"演習・グループワーク",          start:"2026-04-14",end:"2026-04-18",type:"task"},
+  {phase:"研修 第1部", name:"第1部 終了・中間評価",         start:"2026-04-18",end:"2026-04-18",type:"end"},
+  {phase:"実践期間",   name:"OJT・現場実践",                start:"2026-04-21",end:"2026-05-08",type:"task"},
+  {phase:"実践期間",   name:"中間レポート提出",             start:"2026-05-08",end:"2026-05-08",type:"end"},
+  {phase:"研修 第2部", name:"研修 3日目",                   start:"2026-05-12",end:"2026-05-12",type:"milestone"},
+  {phase:"研修 第2部", name:"研修 4日目",                   start:"2026-05-13",end:"2026-05-13",type:"milestone"},
+  {phase:"研修 第2部", name:"総合演習・発表準備",           start:"2026-05-14",end:"2026-05-22",type:"task"},
+  {phase:"修了",       name:"最終発表・成果報告",           start:"2026-05-25",end:"2026-05-26",type:"task"},
+  {phase:"修了",       name:"研修 修了式",                  start:"2026-05-29",end:"2026-05-29",type:"end"},
+  {phase:"修了",       name:"修了証書・評価フィードバック", start:"2026-05-29",end:"2026-05-31",type:"task"},
+];
+
+const PHASE_COLORS = {
+  "準備期間":   {bg:"#f0f9ff",border:"#0ea5e9",dot:"#0ea5e9",text:"#0369a1"},
+  "研修 第1部": {bg:"#eff6ff",border:"#3b82f6",dot:"#3b82f6",text:"#1d4ed8"},
+  "実践期間":   {bg:"#f5f3ff",border:"#8b5cf6",dot:"#8b5cf6",text:"#6d28d9"},
+  "研修 第2部": {bg:"#ecfeff",border:"#06b6d4",dot:"#06b6d4",text:"#0e7490"},
+  "修了":       {bg:"#f0fdf4",border:"#22c55e",dot:"#22c55e",text:"#15803d"},
+};
+const PHASE_TAG_BG = {
+  "準備期間":   "#e0f2fe","研修 第1部":"#dbeafe",
+  "実践期間":   "#ede9fe","研修 第2部":"#cffafe","修了":"#dcfce7"
+};
+const PHASE_TAG_COLOR = {
+  "準備期間":   "#0369a1","研修 第1部":"#1d4ed8",
+  "実践期間":   "#6d28d9","研修 第2部":"#0e7490","修了":"#15803d"
+};
+const WD = ["日","月","火","水","木","金","土"];
+
+function pd(s){const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);}
+function fmt(d){return`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）`;}
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function diffDays(a,b){return Math.round((b-a)/(86400000))+1;}
+
+let currentFilter = "all";
+
+// ─── タイムライン構築 ──────────────────────────
+function build(filter){
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = "";
+
+  const months = [
+    {label:"4月", start:new Date(2026,3,1), end:new Date(2026,3,30)},
+    {label:"5月", start:new Date(2026,4,1), end:new Date(2026,4,31)},
+  ];
+
+  months.forEach(mon => {
+    const sec = document.createElement("div");
+    sec.className = "month-section";
+
+    // 月見出し
+    const mh = document.createElement("div");
+    mh.className = "month-heading";
+    mh.innerHTML = `<div class="month-badge">2026年 ${mon.label}</div><div class="month-line"></div>`;
+    sec.appendChild(mh);
+
+    // フェーズバナー（この月に登場するフェーズを先頭で表示）
+    let lastPhase = null;
+
+    // 週ごとに処理
+    let cur = new Date(mon.start);
+    let weekIdx = 1;
+
+    while(cur <= mon.end){
+      const wSec = document.createElement("div");
+      wSec.className = "week-section";
+
+      // 週ラベル
+      const wlr = document.createElement("div");
+      wlr.className = "week-label-row";
+      wlr.innerHTML = `<span class="week-num">第${weekIdx}週</span><div class="week-hr"></div>`;
+      wSec.appendChild(wlr);
+
+      // 週末計算（月曜〜日曜）
+      const dow = cur.getDay(); // 0=日
+      let weekEnd = new Date(cur);
+      // 今週の日曜まで
+      const toSun = (7 - dow) % 7;
+      weekEnd.setDate(weekEnd.getDate() + toSun);
+      if(weekEnd > mon.end) weekEnd = new Date(mon.end);
+
+      let d = new Date(cur);
+      while(d <= weekEnd){
+        const date = new Date(d);
+
+        // この日のタスク（フィルター適用）
+        const dayTasks = TASKS.filter(t => {
+          const s=pd(t.start),e=pd(t.end);
+          if(date<s||date>e) return false;
+          if(filter!=="all"&&t.phase!==filter) return false;
+          return true;
+        });
+
+        // フェーズバナー挿入
+        if(dayTasks.length > 0){
+          const firstPhase = dayTasks[0].phase;
+          if(firstPhase !== lastPhase){
+            const pc = PHASE_COLORS[firstPhase] || {bg:"#f8fafc",border:"#94a3b8",dot:"#94a3b8",text:"#475569"};
+            const banner = document.createElement("div");
+            banner.className = "phase-banner";
+            banner.style.cssText = `background:${pc.bg};border-left:4px solid ${pc.border};color:${pc.text};`;
+            banner.innerHTML = `<div class="p-dot" style="background:${pc.dot};"></div>${firstPhase}`;
+            wSec.appendChild(banner);
+            lastPhase = firstPhase;
+          }
+        }
+
+        const row = document.createElement("div");
+        row.className = "day-row";
+        const dow2 = date.getDay();
+        if(dow2===6) row.classList.add("sat");
+        if(dow2===0) row.classList.add("sun");
+        // デモ：今日 = 2026-04-10
+        if(sameDay(date, new Date(2026,3,10))) row.classList.add("today");
+        if(dayTasks.length===0) row.classList.add("empty");
+
+        // 日付セル
+        const dc = document.createElement("div");
+        dc.className = "day-cell";
+        dc.innerHTML = `<div class="d-num">${date.getDate()}</div><div class="d-week">${WD[dow2]}</div>`;
+        row.appendChild(dc);
+
+        // タスクエリア
+        const ta = document.createElement("div");
+        ta.className = "tasks-area";
+
+        if(dayTasks.length === 0){
+          ta.innerHTML = `<span class="empty-day-label">予定なし</span>`;
+        } else {
+          dayTasks.forEach(task => {
+            const s=pd(task.start), e=pd(task.end);
+            const chip = document.createElement("button");
+            chip.className = `chip chip-${task.type}`;
+            chip.onclick = () => openPopup(task);
+
+            // アイコン
+            const icon = task.type==="milestone"?"⭐":task.type==="end"?"🏁":"📌";
+
+            // マーカー
+            let markerHtml = "";
+            if(sameDay(date,s)&&sameDay(date,e)){
+              markerHtml = `<span class="marker m-single">単日</span>`;
+            } else if(sameDay(date,s)){
+              markerHtml = `<span class="marker m-start">開始</span>`;
+            } else if(sameDay(date,e)){
+              markerHtml = `<span class="marker m-end">終了</span>`;
+            }
+
+            // フェーズタグ
+            const ptBg    = PHASE_TAG_BG[task.phase]    || "#f1f5f9";
+            const ptColor = PHASE_TAG_COLOR[task.phase] || "#475569";
+
+            chip.innerHTML = `
+              <span class="chip-icon">${icon}</span>
+              ${markerHtml}
+              <span class="chip-name">${task.name}</span>
+              <span class="phase-tag" style="background:${ptBg};color:${ptColor};">${task.phase}</span>
+            `;
+            ta.appendChild(chip);
+          });
+        }
+
+        row.appendChild(ta);
+        wSec.appendChild(row);
+        d.setDate(d.getDate()+1);
+      }
+
+      sec.appendChild(wSec);
+      cur.setDate(weekEnd.getDate()+1);
+      weekIdx++;
+    }
+
+    tl.appendChild(sec);
+  });
+}
+
+// ─── フィルター ────────────────────────────────
+function setFilter(phase, btn){
+  currentFilter = phase;
+  document.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  build(phase);
+}
+
+// ─── ポップアップ ──────────────────────────────
+function openPopup(task){
+  const s=pd(task.start), e=pd(task.end);
+  const days = diffDays(s,e);
+  const typeLabel = task.type==="milestone"?"研修日（マイルストーン）":task.type==="end"?"終了日・締切":"通常タスク";
+  const typeBg    = task.type==="milestone"?"background:#fef3c7;color:#92400e":task.type==="end"?"background:#ffe4e6;color:#9f1239":"background:#dbeafe;color:#1e40af";
+  document.getElementById("p-type").style.cssText = typeBg+";";
+  document.getElementById("p-type").textContent = typeLabel;
+  document.getElementById("p-name").textContent = task.name;
+  document.getElementById("p-info").innerHTML = `
+    <span class="ig-lbl">開始日</span><span class="ig-val">${fmt(s)}</span>
+    <span class="ig-lbl">終了日</span><span class="ig-val">${fmt(e)}</span>
+    <span class="ig-lbl">期　間</span><span class="ig-val">${days}日間</span>
+  `;
+  const pc = PHASE_COLORS[task.phase]||{dot:"#94a3b8",text:"#475569"};
+  document.getElementById("p-phase").innerHTML = `<span style="width:10px;height:10px;border-radius:50%;background:${pc.dot};display:inline-block;"></span>${task.phase}`;
+  document.getElementById("overlay").classList.add("show");
+}
+function closePopup(e){
+  if(!e||e.target.id==="overlay"||e.target.classList.contains("popup-x"))
+    document.getElementById("overlay").classList.remove("show");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePopup();});
+
+// ─── スクロールトップ ──────────────────────────
+window.addEventListener("scroll",()=>{
+  document.getElementById("scrollTop").classList.toggle("show",window.scrollY>300);
+});
+
+// ─── 初期化 ────────────────────────────────────
+build("all");
+</script>
+</body>
+</html>
